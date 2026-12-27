@@ -1,0 +1,23 @@
+name: 🐛 Bug report
+description: A photo comes out wrong, or something else goes wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest HTML and code that shows the problem
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you do, what happens, and what do you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: resizephoto.js, browser and OS versions
+      placeholder: resizephoto.js 1.0.0, Chrome 143, Android 16
+    validations:
+      required: true

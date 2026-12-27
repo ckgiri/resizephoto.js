@@ -1,0 +1,82 @@
+{
+  "name": "resizephoto.js",
+  "version": "1.0.0",
+  "description": "Makes photos smaller in the browser before upload, by width, height and file size. Keeps them the right way up, removes GPS data. Zero dependencies.",
+  "keywords": [
+    "resize-image",
+    "image-resize",
+    "compress-image",
+    "image-compression",
+    "photo",
+    "upload",
+    "canvas",
+    "exif",
+    "orientation",
+    "thumbnail",
+    "webp",
+    "jpeg",
+    "browser"
+  ],
+  "homepage": "https://ckgiri.github.io/resizephoto.js/",
+  "bugs": {
+    "url": "https://github.com/ckgiri/resizephoto.js/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/resizephoto.js.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "author": "CK Giri",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/fit.js\" --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=95",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run check:package",
+    "demo": "npm run build:site && node scripts/demo.mjs",
+    "build:site": "npm run build && node scripts/site.mjs",
+    "prepublishOnly": "npm run check",
+    "test:browser": "npm run build && node scripts/browsers.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.1",
+    "happy-dom": "^21.0.4",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
